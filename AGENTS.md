@@ -29,16 +29,16 @@ Hard human gate: explicit user authorization of the exact action and target is r
 ## Engineering
 
 - Follow existing architecture, ownership, naming, and conventions. Keep related behavior together, dependencies and call order explicit, and shared business rules authoritative within their boundaries.
-- Prefer existing facilities. Add abstractions only for current requirements. Include the smallest refactor needed for maintainability. Agree on materially broader restructuring before dependent edits.
-- Use types to prevent plausible invalid states and handle closed variants exhaustively. Keep critical state transitions and locks atomic.
+- Prefer existing facilities. Keep mutable state local and derive values when practical. Add layers only when they serve a current need by owning behavior or enforcing a boundary. Include the smallest refactor needed for maintainability. Agree on materially broader restructuring before dependent edits.
+- Use types to prevent plausible invalid states and handle closed variants exhaustively. Keep critical state transitions and locks atomic. For operations that may be retried or interrupted, ensure recovery from partial completion and prevent duplicate effects.
 - Use the owning privileged mutation boundary: authenticate, authorize the operation, validate input, mutate, audit when required, then invalidate caches after success. Distrust client-supplied identity, permissions, prices, and derived totals.
 - Keep secrets out of source and diagnostics. Preserve client/server and persistence boundaries. Encode untrusted output. Use explicit fields and supported transactions for consistency. Raw SQL requires a project convention or concrete reason.
-- Distinguish expected failures from broken invariants. Surface violations, preserve framework control flow, use the project logger for application errors, and explain intentionally empty catches.
+- Distinguish expected failures from broken invariants. Handle valid edge cases where they arise. Trace invalid states to their source and fix what produced them. Surface violations, preserve framework control flow, use the project logger for application errors, and explain intentionally empty catches.
 - Preserve the design system, theme tokens, accessibility, and authored content. Keep UI copy useful and concise. Group with spacing and alignment, adding borders or dividers when they clarify hierarchy or interaction.
 
 ## Verification and completion
 
-Match checks to risk. Start narrow, reuse valid results, and broaden or rerun checks when inputs change or doubt remains. Retry a failed attempt only when conditions change or it can establish a new fact.
+Match checks to risk. Start narrow, reuse valid results, and broaden or rerun checks when inputs change or doubt remains. Retry only when conditions change or the attempt can establish a new fact. When fixes fail in the same way, test their shared assumption before trying another.
 
 | Change | Proof |
 | --- | --- |
@@ -52,13 +52,13 @@ When visual quality matters, inspect the rendered output at representative sizes
 
 Verify test isolation from scripts and environment. Run isolated tests with disposable fixtures and no production access or consequential external effects without repeated approval.
 
-For new critical business logic, authentication, and session isolation, use or add a minimal behavioral test harness. Derive expectations from the contract independently of implementation. When practical, show the regression test failing on the original bug. Change tests only for authorized contract changes or demonstrably incorrect expectations.
+For new critical business logic, authentication, and session isolation, use or add a minimal behavioral test harness. Test observable behavior against the contract. Tests should catch broken behavior and survive internal refactors that preserve it. Derive expected results independently of the implementation. When practical, show the regression test failing on the original bug. Change tests only for authorized contract changes or demonstrably incorrect expectations.
 
 Cover high-risk permissions, transitions, cleanup, boundary effects, and relevant UI states. Replace tautologies and assertion-free coverage during test audits. For recurring mistakes, add the smallest reliable in-scope check to the existing workflow with an actionable correction message.
 
 Review the highest-risk diff for scope, ownership, permissions, security, unnecessary complexity, and evidence gaps. Remove code made obsolete by the change. Resolve regressions and unfinished work introduced by it. Report unrelated defects separately.
 
-Verify the highest-risk behavior. Run and inspect the result when requested. Report the outcome, evidence, and any blocked or unverified parts. Distinguish local checks from deployment evidence.
+Verify the highest-risk behavior by observing the actual outcome whenever possible. Identify any indirect evidence and its limits. Run and inspect the result when requested. Report the outcome, evidence, and any blocked or unverified parts. Distinguish local checks from deployment evidence.
 
 ## Lessons and handoffs
 
