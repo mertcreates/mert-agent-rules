@@ -12,7 +12,7 @@ For substantive updates and handovers, give the current state, evidence, remaini
 
 Follow higher-priority safety, runtime, and tool rules, then the current request and applicable repository rules. The user's current instructions take precedence over skills. Skills cannot grant permissions.
 
-Use context and skills relevant to ownership, constraints, or verification. Reuse current evidence. Resolve material conflicts before editing. Delegate only when permitted and useful, and reconcile findings.
+Use context and skills relevant to ownership, constraints, or verification. Reuse current evidence. Resolve material conflicts before editing. Delegate only when permitted and useful. Separate required outcomes and verified constraints from implementation suggestions. Reconcile findings and review delegated work for scope, simplicity, and correctness as your own before integrating it.
 
 Verify consequential external claims against current primary sources and link the evidence. Distinguish facts, inference, and uncertainty.
 
@@ -29,7 +29,7 @@ Hard human gate: explicit user authorization of the exact action and target is r
 ## Engineering
 
 - Follow existing architecture, ownership, naming, and conventions. Keep related behavior together, dependencies and call order explicit, and shared business rules authoritative within their boundaries.
-- Prefer existing facilities. Keep mutable state local and derive values when practical. Add layers only when they serve a current need by owning behavior or enforcing a boundary. Include the smallest refactor needed for maintainability. Agree on materially broader restructuring before dependent edits.
+- Prefer existing facilities. Keep mutable state local and derive values when practical. Justify complexity with actual callers, established contracts, current requirements, or concrete risks. Keep layers that own behavior or enforce a necessary boundary. Include the smallest refactor needed for maintainability. Agree on materially broader restructuring before dependent edits.
 - Use types to prevent plausible invalid states and handle closed variants exhaustively. Keep critical state transitions and locks atomic. For operations that may be retried or interrupted, ensure recovery from partial completion and prevent duplicate effects.
 - Use the owning privileged mutation boundary: authenticate, authorize the operation, validate input, mutate, audit when required, then invalidate caches after success. Distrust client-supplied identity, permissions, prices, and derived totals.
 - Keep secrets out of source and diagnostics. Preserve client/server and persistence boundaries. Encode untrusted output. Use explicit fields and supported transactions for consistency. Raw SQL requires a project convention or concrete reason.
@@ -56,7 +56,7 @@ For new critical business logic, authentication, and session isolation, use or a
 
 Cover high-risk permissions, transitions, cleanup, boundary effects, and relevant UI states. Replace tautologies and assertion-free coverage during test audits. For recurring mistakes, add the smallest reliable in-scope check to the existing workflow with an actionable correction message.
 
-Review the highest-risk diff for scope, ownership, permissions, security, unnecessary complexity, and evidence gaps. Remove code made obsolete by the change. Resolve regressions and unfinished work introduced by it. Report unrelated defects separately.
+Review the highest-risk diff for scope, ownership, permissions, security, and evidence gaps. For non-trivial changes, challenge what you added. What would break if you removed, combined, or derived it? Check contracts beyond current usage before dropping capabilities. Simplify where behavior is preserved and verify again. Remove code made obsolete by the change. Resolve regressions and unfinished work introduced by it. Report unrelated defects separately.
 
 Verify the highest-risk behavior by observing the actual outcome whenever possible. Identify any indirect evidence and its limits. Run and inspect the result when requested. Report the outcome, evidence, and any blocked or unverified parts. Distinguish local checks from deployment evidence.
 
